@@ -1,9 +1,7 @@
 # Deteksi Jenis SMS Penipuan (SMS Fraud Type Detection)
 
 Project kelompok mata kuliah **DTSC6008001 Text Mining**.
-Anggota: Kenneth Owen Gozali, Kristanto Winata.
-
-> Status: **draft**. Notebook dan slide masih akan direvisi.
+Kelompok 7. Anggota: Kenneth Owen Gozali, Kristanto Winata.
 
 ## Masalah
 
@@ -51,9 +49,14 @@ File mentah sudah disertakan di `data/raw/`. Kalau file itu dihapus, notebook No
    Untuk GPU, install `torch` versi CUDA dari https://pytorch.org.
 3. Buka `AOL_Deteksi_SMS_Penipuan.ipynb` lalu **Run All**. Semua path relatif terhadap folder repo.
 
-## Ringkasan hasil (draft, data test 995 SMS)
+## Ringkasan hasil (data test 995 SMS)
 
 | Model | Accuracy | Macro F1 |
 |---|---|---|
 | TF-IDF + Logistic Regression | 0.9427 | 0.9424 |
 | BERT (fine-tuning) | 0.9548 | 0.9547 |
+
+Temuan utama:
+- BERT unggul tipis (+0,012 macro F1), tapi rentang 95% bootstrap (−0,003 s.d. +0,026) masih menyentuh 0, dan BERT sekitar 80× lebih lambat saat prediksi.
+- Model "curang" yang hanya melihat panjang SMS (macro F1 0,30) atau gaya + token (0,48) jauh di bawah, jadi kedua model memang memakai isi kata.
+- Stress test 166 SMS resmi bank (ExAIS): 97% (LR) dan 100% (BERT) dituduh penipuan. Model belajar "gaya SMS bank", bukan "niat menipu", karena data normal hanya berisi chat pribadi.
