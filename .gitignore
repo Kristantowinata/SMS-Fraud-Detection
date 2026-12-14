@@ -1,0 +1,6 @@
+model_bert/
+data/raw/exais_sms/
+data/raw/nus_sms_en/
+.ipynb_checkpoints/
+.idea/
+__pycache__/
